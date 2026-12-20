@@ -75,7 +75,7 @@
 #' [`formula`] object, with additional attribute `.Basis` giving the
 #' evaluated LHS (so that it does not need to be evaluated again).
 #'
-#' @seealso \Sexpr[stage=render,results=rd]{statnet.common:::.format_simulate.formula_lhs_methods("simulate")}
+#' @seealso \Sexpr[stage=render,results=rd]{statnet.common:::.format_formula_lhs_methods("simulate")}
 #'
 #' @importFrom stats simulate
 #' @export
@@ -139,7 +139,9 @@ simulate.formula_lhs <- function(object, nsim=1, seed=NULL, ...){
   stop("No applicable method for LHS of type ", paste0(sQuote(class(attr(object, ".Basis"))), collapse=", "), ".")
 }
 
-.simulate.formula_lhs_methods <- function(generic = "simulate") {
+# Obtain a list of names of packages implementing S3 methods for the
+# given generic, named by the class being implemented.
+.list_formula_lhs_methods <- function(generic) {
   m <- methods(generic) |> attr("info")
   m$name <- rownames(m)
   prefix <- paste0(generic, ".formula_lhs_")
@@ -149,34 +151,29 @@ simulate.formula_lhs <- function(object, nsim=1, seed=NULL, ...){
     lapply(`[[`, "where") |>
     lapply(gsub, pattern = ".*[ :]", replacement = "") |>
     lapply(unique) |>
-    setNames(m$class)
+    setNames(m$class) |>
+    unlist()
 }
 
-.format_simulate.formula_lhs_methods <- function(generic = "simulate") {
-  methods <- .simulate.formula_lhs_methods(generic)
+.format_formula_lhs_methods <- function(generic) {
+  methods <- .list_formula_lhs_methods(generic)
 
   if(length(methods) == 0) return("No currently loaded packages export methods for formula LHS.")
 
-  links <- mapply(function(pkg, cls) {
-    cls <- cls %||% ""
+  links <- tapply(methods, list(methods), function(pkg) {
+    cls <- names(pkg)
+    pkg <- pkg[[1]]
+
     fullname <- paste0(generic, ".formula_lhs_", cls)
-    cls <- if (cls == "") "no LHS (one-sided formula)"
-           else sprintf("\\code{%s}", cls)
+    cls <- ifelse(cls == "",
+                  "no LHS (one-sided formula)",
+                  sprintf("\\code{%s}", cls))
 
-    links <- sprintf("\\code{\\link[%s:%s]{%s::%s}}", pkg, fullname, pkg, fullname) |>
-      paste.and()
+    sprintf("\\item{\\code{\\link[%s:%s]{%s}}: %s}", pkg, fullname, fullname, cls)
+  })
 
-    sprintf("\\item{%s}{%s}", cls, links)
-  }, methods, names(methods))
+  pkglist <- mapply(function(pkg, links) sprintf("\\item{\\pkg{%s}}{\\itemize{%s}}", pkg, paste(links, collapse = "")),
+                    names(links), links)
 
-  pkgs <- unlist(methods) |> unique()
-  pkglist <- sprintf("\\item{\\href{https://cran.r-project.org/package=%s}{\\pkg{%s}}}", pkgs, pkgs)
-
-  sprintf("The following packages export methods for formula LHS: \\itemize{%s}
-
-           The following LHS classes are implemented:
-           \\describe{%s}
-           Note these documentation links might \\emph{not}{} all be valid.",
-          paste(pkglist, collapse = "\n"),
-          paste(links, collapse = "\n"))
+  sprintf("See the following help topics for more details about individual methods. Note that not all may provide help pages. \\describe{%s}", paste(pkglist, collapse = "\n"))
 }

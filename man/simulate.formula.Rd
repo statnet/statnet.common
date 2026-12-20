@@ -59,5 +59,5 @@ setting an nonce class name on the formula.
 
 }}
 \seealso{
-\Sexpr[stage=render,results=rd]{statnet.common:::.format_simulate.formula_lhs_methods("simulate")}
+\Sexpr[stage=render,results=rd]{statnet.common:::.format_formula_lhs_methods("simulate")}
 }
