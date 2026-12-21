@@ -147,11 +147,11 @@ simulate.formula_lhs <- function(object, nsim=1, seed=NULL, ...){
 # Obtain a list of names of packages implementing S3 methods for the
 # given generic, named by the class being implemented.
 .list_formula_lhs_methods <- function(generic) {
-  m <- methods(generic) |> attr("info")
-  m$name <- rownames(m)
   prefix <- paste0(generic, ".formula_lhs_")
-  m <- m |> subset(startsWith(name, prefix)) |>
-    transform(class = substr(name, nchar(prefix) + 1L, 1e4))
+  m <- utils::methods(generic) |> attr("info")
+  m$name <- rownames(m)
+  m <- m[startsWith(m$name, prefix), , drop = FALSE]
+  m$class <- substr(m$name, nchar(prefix) + 1L, 1e4)
   lapply(m$name, getAnywhere) |>
     lapply(`[[`, "where") |>
     lapply(gsub, pattern = ".*[ :]", replacement = "") |>
@@ -161,11 +161,11 @@ simulate.formula_lhs <- function(object, nsim=1, seed=NULL, ...){
 }
 
 .format_formula_lhs_methods <- function(generic) {
-  methods <- .list_formula_lhs_methods(generic)
+  m <- .list_formula_lhs_methods(generic)
 
-  if(length(methods) == 0) return("No currently loaded packages export methods for formula LHS.")
+  if(length(m) == 0) return("No currently loaded packages export methods for formula LHS.")
 
-  links <- tapply(methods, list(methods), function(pkg) {
+  links <- tapply(m, list(m), function(pkg) {
     cls <- names(pkg)
     pkg <- pkg[[1]]
 
