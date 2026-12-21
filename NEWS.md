@@ -14,7 +14,7 @@
 
 * `namespaceVersion()`, like `packageVersion()` but queries the loaded namespace metadata rather than the `DESCRIPTION` file on disk and is therefore significantly faster, albeit with a side-effect of loading the package in question if not already loaded.
 
-* `simulate.formula()`, which dispatches based on the class of LHS formula using a nonce class, has been moved here from the `ergm` package.
+* `simulate.formula()`, which dispatches based on the class of LHS formula using a nonce class, has been moved here from the `ergm` package and optimized to avoid unnecessary copies. (Thanks to Samuel Jenness @smjenness.) Its documentation has also been improved.
 
 ## Enhancements to existing utilities
 

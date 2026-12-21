@@ -27,7 +27,8 @@ New utilities
 
 - `simulate.formula()`, which dispatches based on the class of LHS
   formula using a nonce class, has been moved here from the `ergm`
-  package.
+  package and optimized to avoid unnecessary copies. (Thanks to Samuel
+  Jenness @smjenness.) Its documentation has also been improved.
 
 Enhancements to existing utilities
 ----------------------------------
