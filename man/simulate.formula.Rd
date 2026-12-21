@@ -46,7 +46,10 @@ A "method" to receive a formula whose LHS evaluates to \var{CLASS}
 can therefore be implemented by a function
 \verb{simulate.formula_lhs_\var{CLASS}()}. This function can expect a
 \code{\link{formula}} object, with additional attribute \code{.Basis} giving the
-evaluated LHS (so that it does not need to be evaluated again).}
+evaluated LHS (so that it does not need to be evaluated again).
+See \url{https://github.com/lme4/lme4/issues/566} and
+\url{https://github.com/statnet/statnet.common/issues/46} for
+further discussion.}
 }
 \description{
 This method evaluates the left-hand side (LHS) of the given formula and

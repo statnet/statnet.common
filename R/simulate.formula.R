@@ -74,6 +74,9 @@
 #' `simulate.formula_lhs_\var{CLASS}()`. This function can expect a
 #' [`formula`] object, with additional attribute `.Basis` giving the
 #' evaluated LHS (so that it does not need to be evaluated again).
+#' See \url{https://github.com/lme4/lme4/issues/566} and
+#' \url{https://github.com/statnet/statnet.common/issues/46} for
+#' further discussion.
 #'
 #' @seealso \Sexpr[stage=render,results=rd]{statnet.common:::.format_formula_lhs_methods("simulate")}
 #'
