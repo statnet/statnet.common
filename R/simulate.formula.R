@@ -174,7 +174,7 @@ simulate.formula_lhs <- function(object, nsim=1, seed=NULL, ...){
                   "no LHS (one-sided formula)",
                   sprintf("\\code{%s}", cls))
 
-    sprintf("\\item{\\code{\\link[%s:%s]{%s}}: %s}", pkg, fullname, fullname, cls)
+    sprintf("\\item{\\code{\\link[%s:%s]{%s}()}: %s}", pkg, fullname, fullname, cls)
   })
 
   pkglist <- mapply(function(pkg, links) sprintf("\\item{\\pkg{%s}}{\\itemize{%s}}", pkg, paste(links, collapse = "")),
