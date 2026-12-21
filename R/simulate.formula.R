@@ -47,6 +47,8 @@
 #' @param newdata,data if passed, the `object`'s LHS is evaluated in
 #'   this environment; at most one of the two may be passed.
 #'
+#' @details
+#'
 #' The dispatching works as follows:
 #'
 #' 1. If `basis` is not passed, and the formula has an LHS the

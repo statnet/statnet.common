@@ -21,8 +21,14 @@ seed to use; see \code{\link[=simulate]{simulate()}}.}
 purposes of dispatching.}
 
 \item{newdata, data}{if passed, the \code{object}'s LHS is evaluated in
-this environment; at most one of the two may be passed.
-
+this environment; at most one of the two may be passed.}
+}
+\description{
+This method evaluates the left-hand side (LHS) of the given formula and
+dispatches it to an appropriate method based on the result by
+setting an nonce class name on the formula.
+}
+\details{
 The dispatching works as follows:
 \enumerate{
 \item If \code{basis} is not passed, and the formula has an LHS the
@@ -49,12 +55,7 @@ can therefore be implemented by a function
 evaluated LHS (so that it does not need to be evaluated again).
 See \url{https://github.com/lme4/lme4/issues/566} and
 \url{https://github.com/statnet/statnet.common/issues/46} for
-further discussion.}
-}
-\description{
-This method evaluates the left-hand side (LHS) of the given formula and
-dispatches it to an appropriate method based on the result by
-setting an nonce class name on the formula.
+further discussion.
 }
 \section{Functions}{
 \itemize{

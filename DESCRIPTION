@@ -1,5 +1,5 @@
 Package: statnet.common
-Version: 4.14.0-535
+Version: 4.14.0-536
 Date: 2026-12-21
 Title: Common R Scripts and Utilities Used by the Statnet Project Software
 Authors@R: c(
